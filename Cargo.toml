@@ -1,0 +1,35 @@
+[package]
+name = "noburi-send"
+version = "0.1.0"
+edition = "2021"
+description = "Official Rust client for Noburi Send, the transactional email API."
+license = "MIT"
+repository = "https://github.com/usenoburi/send-rust"
+homepage = "https://docs.send.noburi.space/send-with-rust"
+documentation = "https://docs.rs/noburi-send"
+readme = "README.md"
+keywords = ["email", "transactional-email", "api-client", "noburi", "webhooks"]
+categories = ["api-bindings", "email"]
+exclude = [".github/"]
+
+[dependencies]
+hmac = "0.12"
+reqwest = { version = "0.12", default-features = false, features = [
+    "json",
+    "rustls-tls",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = [
+    "macros",
+    "rt-multi-thread",
+    "net",
+    "io-util",
+    "time",
+] }
